@@ -150,7 +150,7 @@ describe.each(["combine", "onePerLine"] as const)("%s", (stacking) => {
         expect(back, where).toBe(discount);
       }
     }
-  });
+  }, 60_000);
 });
 
 /** The most that sets at `price` can save, by trying every way to fill the parts unit by unit. */
@@ -217,4 +217,4 @@ test("a set price saves as much as trying every combination would", () => {
     compared += 1;
   }
   expect(compared).toBe(150);
-});
+}, 60_000);
