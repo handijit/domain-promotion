@@ -6,6 +6,14 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-22
+
+### Added
+
+- `moveSubject(type, fromId, toId, reason?)`: when two cards become one, moves the subjects a
+  promotion was applied to and the records its codes and uses name inside the merge's transaction
+  (`SubjectMover`, `SubjectMove`).
+
 ## [1.0.0] - 2026-12-22
 
 The first release under `@handijitcom`, rebuilt from the unpublished `@handijit/domain-promotion`

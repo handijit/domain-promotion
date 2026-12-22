@@ -7,6 +7,8 @@ import type { PromotionServiceOptions } from "./context";
 import { createEvaluate } from "./evaluate";
 import { createLedger } from "./ledger";
 import { createRules } from "./rules";
+import { createSubjectMover } from "./subject-move";
+import type { SubjectMover } from "./subject-move";
 
 /**
  * The promotion service over the host's data context, in the process that owns the database: the
@@ -16,11 +18,12 @@ import { createRules } from "./rules";
 const createPromotionService = (
   data: DataContext,
   options: PromotionServiceOptions = {}
-): PromotionService => {
+): PromotionService & SubjectMover => {
   const context = createContext(data, options);
   const rules = createRules(context);
   const evaluate = createEvaluate(context, rules);
   return {
+    ...createSubjectMover(data),
     rules: rules.api,
     evaluate,
     ...createLedger(context, evaluate),

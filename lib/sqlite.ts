@@ -32,3 +32,4 @@ export type {
   PromotionCatalogPort,
   PromotionServiceOptions,
 };
+export type { SubjectMove, SubjectMover } from "./sqlite/subject-move";

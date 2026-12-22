@@ -136,6 +136,25 @@ is a `PromotionError` with `code` (`INVALID`, `NOT_FOUND`, `CONFLICT`, `BLOCKED`
 `promotion_rule`, `promotion_rule_scope` and the ledger `promotion_applied`. An engine adds
 `PROMOTION_MODULE` to its migration chain with `@handijitcom/engine-kit`'s `defineEngineModule`.
 
+## Merged cards
+
+When two cards become one, `moveSubject(type, fromId, toId, reason?)` moves the subjects a promotion
+was applied to and the records its codes and uses name. Call it from domain-party's hooks, inside
+the merge's transaction; a merge refused later takes everything back.
+
+```ts
+const party = createPartyStore(data, {
+  onContactMerge: (from, to) => {
+    service.moveSubject("party.contact", from, to);
+  },
+  onAccountMerge: (from, to) => {
+    service.moveSubject("party.account", from, to);
+  },
+});
+```
+
+It answers `{ moved, merged }`; each moved row is journaled and keeps its version.
+
 ## License
 
 MIT
