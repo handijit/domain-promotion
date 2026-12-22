@@ -1,6 +1,6 @@
 {
   "name": "@handijitcom/domain-promotion",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Campaigns and discounts of Han Dijit desktop programs: rules with a scope, dates, days and hours, their effects (percent, amount, fixed price, buy X pay Y, a discount on the nth unit, items bought together), how they combine, the discount spread over the lines without losing a kuruş, reason codes, and the ledger of what a sale or an enrolment holds with its partial returns, on SQLite.",
   "author": "Ahmet ilhan <ahmetilhan.dev@gmail.com>",
   "license": "MIT",
@@ -92,7 +92,7 @@
     "handijit"
   ],
   "peerDependencies": {
-    "@handijitcom/app-kit": "^7.0.0",
+    "@handijitcom/app-kit": "^7.0.0 || ^8.0.0",
     "@handijitcom/data": "^2.6.1",
     "@handijitcom/date": "^1.0.0",
     "@handijitcom/decimal": "^1.0.0",
